@@ -1,0 +1,21 @@
+Class selectorh2{
+    color:aqua;
+}
+h2{
+    color:rgb(255, 0, 183);
+}
+p{
+    color:brown;
+}
+#three{
+    color: green
+}
+
+.one{
+    color: red;
+    font-size:  30px;
+}
+.three{
+    color: brown;
+    font-size: 26px;
+}

@@ -1,0 +1,20 @@
+/* CSS SELECTORS - 3 TYPES 
+
+1. id  Selector
+And this is applied in LESSON-4-with-style1.html file.
+*/
+h1{
+    color: blueviolet;
+}
+h2{
+    color: goldenrod;
+}
+p{
+    color: olivedrab;
+}
+#one{
+    color: yellowgreen
+}
+#three{
+    color:aqua
+}

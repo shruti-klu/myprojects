@@ -1,0 +1,29 @@
+/* CSS RESET 
+box-sizing: border-box
+box-sizing: content-box*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: content-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: lightyellow;
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Task Card */
+.task-card {
+    width: 200px;
+    height: 150px;
+    padding: 20px;
+    border: 5px solid blue;
+    background-color: lightblue;
+}

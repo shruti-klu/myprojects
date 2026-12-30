@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #05050a; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Segoe UI', Arial; overflow: hidden; }
+  .box { text-align: center; color: white; width: 90%; max-width: 500px; }
+  .counter { text-align: left; font-size: 13px; color: #aaa; letter-spacing: 2px; }
+  .counter b { color: white; font-size: 32px; display: block; }
+  #heart { font-size: 200px; line-height: 1.1; }
+  #stylish { font-size: 22px; font-weight: 600; margin-top: 10px; min-height: 70px; line-height: 1.4; background: linear-gradient(90deg, #ff6b9d, #ffd700, #ff6b9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .small { margin-top: 10px; font-size: 14px; color: #ccc; }
+  button { margin-top: 15px; padding: 12px 25px; border: none; border-radius: 25px; background: #ff2d75; color: white; font-size: 16px; cursor: pointer; }
+  .gold { filter: drop-shadow(0 0 40px gold) !important; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="counter">MY HEART <b id="count">0</b> FEELINGS <b id="lang">0 / 189</b></div>
+  <div id="heart">💔</div>
+  <div id="stylish">Tu rutha to dil ne yehi kaha...<br>Tu hi to meri duniya hai ✨</div>
+  <div class="small">pov: 23,733 baar dil ne ek hi baat kahi...<br>until every crack turned to gold</div>
+  
+  <!-- YE 2 BUTTON HAI - SONG KE LIYE -->
+  <br>
+  <label style="background:#222; padding:12px 20px; border-radius:25px; cursor:pointer; display:inline-block;">
+    🎵 Apna Song Chuno
+    <input type="file" id="songInput" accept="audio/*" style="display:none;">
+  </label>
+  <br>
+  <button id="playBtn" onclick="playSong()">▶️ Song Bajao</button>
+  <div id="songName" style="font-size:13px; color:#aaa; margin-top:8px;">Abhi koi song chuna nahi hai</div>
+
+  <audio id="mySong" loop></audio>
+</div>
+
+<script>
+let lines = [
+  "Tu rutha to dil ne yehi kaha...<br>Tu hi to meri duniya hai ✨",
+  "Gussa chhod na...<br>Teri hasi meri jaan hai 💕",
+  "Duniya se kya lena...<br>Mujhe to bas tu chahiye 🫶",
+  "Tu paas hai to sab kuch hai...<br>Tu door hai to kuch bhi nahi 🥺",
+  "Meri har khushi ki wajah...<br>Bas ek tu hai 💛",
+  "Saying sorry doesn't make you small.<br>Losing you does."
+];
+let n = 0;
+let heart = document.getElementById('heart');
+let count = document.getElementById('count');
+let lang = document.getElementById('lang');
+let stylish = document.getElementById('stylish');
+let audio = document.getElementById('mySong');
+let songInput = document.getElementById('songInput');
+let songName = document.getElementById('songName');
+
+songInput.addEventListener('change', function() {
+  let file = this.files[0];
+  if (file) {
+    let url = URL.createObjectURL(file);
+    audio.src = url;
+    songName.innerText = "Song: " + file.name + " ✅";
+    audio.play();
+  }
+});
+
+function playSong() {
+  if (!audio.src) {
+    alert("Pehle 'Apna Song Chuno' dabake koi gaana chuno!");
+    return;
+  }
+  audio.play();
+}
+
+let timer = setInterval(() => {
+  n += 200;
+  if (n >= 23733) { n = 23733; clearInterval(timer); }
+  count.innerText = n.toLocaleString();
+  lang.innerText = Math.floor(n/23733*189) + " / 189";
+  let p = n / 23733;
+  let g = Math.floor(80 + (215-80)*p);
+  let b = Math.floor(160 + (0-160)*p);
+  heart.style.color = `rgb(255,${g},${b})`;
+  heart.style.filter = `drop-shadow(0 0 30px rgb(255,${g},${b}))`;
+  let idx = Math.floor(n / 4000) % lines.length;
+  stylish.innerHTML = lines[idx];
+  if (p < 0.5) { heart.innerText = "💔"; }
+  else if (p < 0.9) { heart.innerText = "❤️‍🩹"; }
+  else { heart.innerText = "💛"; heart.classList.add('gold'); }
+}, 50);
+</script>
+</body>
+</html>
